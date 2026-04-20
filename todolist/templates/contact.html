@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contact page
+{% endblock title %}
+
+
+{% block content %}
+<div class="container mt-5">
+
+  <div class="row">
+
+    <!-- Contact Info -->
+    <div class="col-md-5 mb-4">
+      <div class="card shadow p-4 h-100">
+        <h4 class="mb-3">Contact Information</h4>
+
+        <p><strong>Address:</strong><br>
+        123, Main Street,<br>
+        Punjab, India</p>
+
+        <p><strong>Email:</strong><br>
+        contact@example.com</p>
+
+        <p><strong>Phone:</strong><br>
+        +91 98765 43210</p>
+
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="col-md-7">
+      <div class="card shadow p-4">
+        <h4 class="mb-3">Send a Message</h4>
+
+        <form>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+            <div class="col-md-6 mb-3">
+              <input type="email" class="form-control" placeholder="Your Email">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Subject">
+          </div>
+
+          <div class="mb-3">
+            <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock content %}

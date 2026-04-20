@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}
+Todolist page
+{% endblock %}
+
+{% block headline %}
+<div class="container mt-4">
+  <h2 class="fw-bold text-center">This is {{ page }}</h2>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  {% if messages %}
+  {% for message in messages %}
+   <div class="alert alert-info alert-dismissible fade show" role="alert">
+  {{message }}
+  <button type="button" class=    "btn-close" data-bs-dismiss="alert" aria-Label="Close"></button>
+   </div>
+  {% endfor %}
+  {% endif %}
+
+  <!-- Form Card -->
+  <div class="card shadow-sm p-4 mb-4">
+    <form method="post">
+       {% csrf_token %}
+      <div class="mb-3">
+        <input type="text" name="task" placeholder="New Task?" class="form-control form-control-lg">
+      </div>
+      <div class="text-end">
+        <button type="submit" class="btn btn-primary px-4">Add Task</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table Card -->
+  <table class="table table-bordered"> 
+    <thead class="table-dark"> 
+      <tr class="row">
+          <th class="col-8" scope="col">Task Name</th>
+           <th class="col-2" scope="col">Done</th>
+            <th class="col-1" scope="col">Edit</th> 
+            <th class="col-1" scope="col">Delete</th>
+           </tr>
+          </thead>
+           <tbody>
+             {% for task in all_tasks %}
+              {% if task.is_completed %} 
+              <tr class="table-success row"> 
+                {% comment %} <th scope="row">{{ forloop.counter }}</th> {% endcomment %}
+                 <td class="col-8">{{task.task}}</td>
+                  <td class="col-2"><a href="{% url  'pending_task' task.id%}"><button type="button" class="btn btn-secondary">Mark as Pending</td>
+                   <td class="col-1"><a href="{% url 'edit_task' task.id%}"><button type="button" class="btn btn-warning">Edit</td> 
+                   <td class="col-1"><a href="{% url 'delete_task' task.id%}"><button type="button" class="btn btn-danger">Delete</td> 
+                  </tr>
+                   {% else %} 
+                   <tr class="row"> 
+                    {% comment %} <th scope="row">{{ forloop.counter }}</th>  {% endcomment %}
+                    <td class="col-8">{{task.task}} </td>
+                     <td class="col-2"><a href="{% url 'complete_task' task.id%}"><button type="button" class="btn btn-success">Mark as Completed</td> 
+                     <td class="col-1"><a href="{% url 'edit_task' task.id%}"><button type="button" class="btn btn-warning">Edit</td>
+ <td class="col-1"><a href="{% url 'delete_task' task.id%}"><button type="button" class="btn btn-danger">Delete</td>                      </tr>
+                     
+                     {% endif %} 
+                     {% endfor %}
+                     </tbody>
+                     </table>
+ <nav>
+  <ul class="pagination">
+
+    {% if all_tasks.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page=1">First</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ all_tasks.previous_page_number }}">Previous</a>
+      </li>
+    {% endif %}
+
+    {% for num in all_tasks.paginator.page_range %}
+      {% if all_tasks.number == num %}
+        <li class="page-item active">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+      {% else %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    {% if all_tasks.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ all_tasks.next_page_number }}">Next</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ all_tasks.paginator.num_pages }}">Last</a>
+      </li>
+    {% endif %}
+
+  </ul>
+</nav>
+                     </div> 
+                     {% endblock %}

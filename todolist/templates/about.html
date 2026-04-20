@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}
+About Us
+{% endblock title %}
+
+{% block headline %}
+<div class="container mt-4 text-center">
+  <h2 class="fw-bold">About Us</h2>
+  <p class="text-muted">Learn more about who we are and what we do</p>
+</div>
+{% endblock headline %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <!-- About Section -->
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6">
+      <h3 class="fw-bold">Who We Are</h3>
+      <p class="text-muted">
+        We are a passionate team focused on building simple and effective solutions.
+        Our goal is to make everyday tasks easier, more organized, and efficient.
+      </p>
+      <p class="text-muted">
+        This platform helps users manage their daily tasks with ease and clarity.
+      </p>
+    </div>
+    <div class="col-md-6 text-center">
+      <img src="https://via.placeholder.com/400x300" class="img-fluid rounded shadow" alt="About Image">
+    </div>
+  </div>
+
+  <!-- Mission & Vision -->
+  <div class="row text-center mb-5">
+    <div class="col-md-6 mb-4">
+      <div class="card shadow p-4 h-100">
+        <h4 class="fw-bold">Our Mission</h4>
+        <p class="text-muted">
+          To provide simple, clean, and efficient tools that help people stay productive
+          and organized in their daily lives.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card shadow p-4 h-100">
+        <h4 class="fw-bold">Our Vision</h4>
+        <p class="text-muted">
+          To become a trusted platform for productivity and task management,
+          making life easier for everyone.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Section -->
+  <div class="text-center mb-4">
+    <h3 class="fw-bold">Our Team</h3>
+    <p class="text-muted">Meet the people behind this project</p>
+  </div>
+
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="card shadow p-3">
+        <img src="https://via.placeholder.com/150" class="rounded-circle mx-auto mb-3" alt="Team Member">
+        <h5 class="fw-bold">Your Name</h5>
+        <p class="text-muted">Developer</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card shadow p-3">
+        <img src="https://via.placeholder.com/150" class="rounded-circle mx-auto mb-3" alt="Team Member">
+        <h5 class="fw-bold">Member 2</h5>
+        <p class="text-muted">Designer</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+      <div class="card shadow p-3">
+        <img src="https://via.placeholder.com/150" class="rounded-circle mx-auto mb-3" alt="Team Member">
+        <h5 class="fw-bold">Member 3</h5>
+        <p class="text-muted">Manager</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock content %}
